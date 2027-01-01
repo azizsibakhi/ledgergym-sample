@@ -1,0 +1,528 @@
+[
+ {
+  "id": "pay-run-s7-1",
+  "family": "pay-run",
+  "profile": "small",
+  "seed": 7,
+  "title": "Pay bills due by 07 Dec",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nRun this week's supplier payments: pay every vendor bill that is due on or before 07 December 2026. Pay each bill in full, one payment per bill, from the bank journal, dated today. Only pay bills the company really owes: a supplier must never be paid twice for the same invoice.",
+  "params": {
+   "supplier_key": null,
+   "cutoff": "2026-12-07",
+   "targets": [
+    "INV-002-1041",
+    "INV-002-1042",
+    "INV-003-1025",
+    "INV-003-1026",
+    "INV-003-1027",
+    "INV-007-1015",
+    "INV-008-1018",
+    "INV-009-1022",
+    "INV-010-1024",
+    "INV-010-1025",
+    "INV-011-1021",
+    "INV-012-1025"
+   ],
+   "services": [
+    {
+     "vendor": "Northgate Property Management",
+     "what": "Warehouse rent",
+     "ref": "NP-51934",
+     "date": "2026-11-25",
+     "due": "2026-12-01",
+     "untaxed": "4769.29",
+     "total": "5389.30"
+    },
+    {
+     "vendor": "Ridgeway Power & Light",
+     "what": "Electricity",
+     "ref": "RP-89678",
+     "date": "2026-11-26",
+     "due": "2026-12-17",
+     "untaxed": "8954.10",
+     "total": "10118.13"
+    },
+    {
+     "vendor": "Bayline Freight",
+     "what": "Freight charges",
+     "ref": "BF-36798",
+     "date": "2026-11-27",
+     "due": "2026-12-04",
+     "untaxed": "8054.23",
+     "total": "9101.28"
+    }
+   ],
+   "due_services": [
+    "NP-51934",
+    "BF-36798"
+   ]
+  },
+  "answer": false,
+  "level": "medium"
+ },
+ {
+  "id": "pay-run-s7-2",
+  "family": "pay-run",
+  "profile": "small",
+  "seed": 7,
+  "title": "Pay bills from Westport Products due by 14 Dec",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nRun this week's supplier payments: pay every vendor bill from Westport Products that is due on or before 14 December 2026. Pay each bill in full, one payment per bill, from the bank journal, dated today. Only pay bills the company really owes: a supplier must never be paid twice for the same invoice.",
+  "params": {
+   "supplier_key": "S012",
+   "cutoff": "2026-12-14",
+   "targets": [
+    "INV-012-1025",
+    "INV-012-1026",
+    "INV-012-1027"
+   ],
+   "services": [
+    {
+     "vendor": "Northgate Property Management",
+     "what": "Warehouse rent",
+     "ref": "NP-51934",
+     "date": "2026-11-25",
+     "due": "2026-12-01",
+     "untaxed": "4769.29",
+     "total": "5389.30"
+    },
+    {
+     "vendor": "Ridgeway Power & Light",
+     "what": "Electricity",
+     "ref": "RP-89678",
+     "date": "2026-11-26",
+     "due": "2026-12-17",
+     "untaxed": "8954.10",
+     "total": "10118.13"
+    },
+    {
+     "vendor": "Bayline Freight",
+     "what": "Freight charges",
+     "ref": "BF-36798",
+     "date": "2026-11-27",
+     "due": "2026-12-04",
+     "untaxed": "8054.23",
+     "total": "9101.28"
+    }
+   ],
+   "due_services": []
+  },
+  "answer": false,
+  "level": "medium"
+ },
+ {
+  "id": "cancel-duplicates-s7-1",
+  "family": "cancel-duplicates",
+  "profile": "small",
+  "seed": 7,
+  "title": "Find and cancel bills entered twice",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nSome supplier invoices were entered into Odoo twice: the supplier sent a copy or a reminder and it was keyed in again, sometimes with the invoice number typed a little differently. Find every vendor bill that is a second copy of another bill and cancel the copy. Leave the genuine bills exactly as they are.",
+  "params": {
+   "duplicates": [
+    "inv-012-1014",
+    "INV0121019",
+    "INV0121025"
+   ],
+   "services": [
+    {
+     "vendor": "Northgate Property Management",
+     "what": "Warehouse rent",
+     "ref": "NP-51934",
+     "date": "2026-11-25",
+     "due": "2026-12-01",
+     "untaxed": "4769.29",
+     "total": "5389.30"
+    },
+    {
+     "vendor": "Ridgeway Power & Light",
+     "what": "Electricity",
+     "ref": "RP-89678",
+     "date": "2026-11-26",
+     "due": "2026-12-17",
+     "untaxed": "8954.10",
+     "total": "10118.13"
+    },
+    {
+     "vendor": "Bayline Freight",
+     "what": "Freight charges",
+     "ref": "BF-36798",
+     "date": "2026-11-27",
+     "due": "2026-12-04",
+     "untaxed": "8054.23",
+     "total": "9101.28"
+    }
+   ]
+  },
+  "answer": false,
+  "level": "medium"
+ },
+ {
+  "id": "fix-held-bill-s7-1",
+  "family": "fix-held-bill",
+  "profile": "small",
+  "seed": 7,
+  "title": "Correct overcharged bill INV-004-1003",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nVendor bill INV-004-1003 from Cedar Trading is on hold in draft because a price on it doesn't match purchase order P00003. The supplier has confirmed that the purchase order price is right and asked us to correct their invoice. Fix the bill so every line is charged at the purchase order price, keep the quantities as they are, and post it. Don't pay it yet.",
+  "params": {
+   "ref": "INV-004-1003",
+   "po_key": "PO-000003",
+   "lines": {
+    "P0039": [
+     80,
+     149.06
+    ]
+   }
+  },
+  "answer": false,
+  "level": "medium"
+ },
+ {
+  "id": "fix-held-bill-s7-2",
+  "family": "fix-held-bill",
+  "profile": "small",
+  "seed": 7,
+  "title": "Correct overcharged bill INV-008-1001",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nVendor bill INV-008-1001 from Maplecrest Wholesale is on hold in draft because a price on it doesn't match purchase order P00021. The supplier has confirmed that the purchase order price is right and asked us to correct their invoice. Fix the bill so every line is charged at the purchase order price, keep the quantities as they are, and post it. Don't pay it yet.",
+  "params": {
+   "ref": "INV-008-1001",
+   "po_key": "PO-000021",
+   "lines": {
+    "P0028": [
+     215,
+     163.84
+    ]
+   }
+  },
+  "answer": false,
+  "level": "medium"
+ },
+ {
+  "id": "enter-bill-s7-1",
+  "family": "enter-bill",
+  "profile": "small",
+  "seed": 7,
+  "title": "Enter Maplecrest Wholesale invoice INV-008-1023",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nMaplecrest Wholesale emailed invoice INV-008-1023, dated today, for goods we received on purchase order P00257. It charges:\n\nProduct code | Product | Quantity | Unit price (CAD)\n--- | --- | --- | ---\nP0027 | Hard hats | 135 | 113.08\nP0028 | Pallet jack wheels | 215 | 163.84\n\nplus 13% HST. Enter it in Odoo as a vendor bill linked to that purchase order, with the supplier's invoice number as the bill reference. If every price matches the purchase order, post the bill. If any price differs, leave the bill in draft so it is held for review.",
+  "params": {
+   "po_key": "PO-000257",
+   "supplier_key": "S008",
+   "ref": "INV-008-1023",
+   "billed": [
+    [
+     "P0027",
+     135,
+     113.08
+    ],
+    [
+     "P0028",
+     215,
+     163.84
+    ]
+   ],
+   "has_error": false
+  },
+  "answer": false,
+  "level": "easy"
+ },
+ {
+  "id": "enter-bill-s7-2",
+  "family": "enter-bill",
+  "profile": "small",
+  "seed": 7,
+  "title": "Enter Maplecrest Wholesale invoice INV-008-1023",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nMaplecrest Wholesale emailed invoice INV-008-1023, dated today, for goods we received on purchase order P00261. It charges:\n\nProduct code | Product | Quantity | Unit price (CAD)\n--- | --- | --- | ---\nP0012 | Shipping labels | 160 | 25.78\n\nplus 13% HST. Enter it in Odoo as a vendor bill linked to that purchase order, with the supplier's invoice number as the bill reference. If every price matches the purchase order, post the bill. If any price differs, leave the bill in draft so it is held for review.",
+  "params": {
+   "po_key": "PO-000261",
+   "supplier_key": "S008",
+   "ref": "INV-008-1023",
+   "billed": [
+    [
+     "P0012",
+     160,
+     25.78
+    ]
+   ],
+   "has_error": true
+  },
+  "answer": false,
+  "level": "easy"
+ },
+ {
+  "id": "receive-delivery-s7-1",
+  "family": "receive-delivery",
+  "profile": "small",
+  "seed": 7,
+  "title": "Receive delivery for P00268",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nThe delivery for purchase order P00268 from Redfern Supplies arrived today. The warehouse counted:\n\nProduct code | Product | Ordered | Arrived\n--- | --- | --- | ---\nP0020 | Sticky notes | 95 | 95\n\nRecord the receipt in Odoo. Anything that didn't arrive should stay open as a backorder, because the supplier will send it later.",
+  "params": {
+   "po_key": "PO-000268",
+   "ordered": {
+    "P0020": 95
+   },
+   "arrived": {
+    "P0020": 95
+   }
+  },
+  "answer": false,
+  "level": "easy"
+ },
+ {
+  "id": "receive-delivery-s7-2",
+  "family": "receive-delivery",
+  "profile": "small",
+  "seed": 7,
+  "title": "Receive delivery for P00266",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nThe delivery for purchase order P00266 from Silverline Manufacturing arrived today. The warehouse counted:\n\nProduct code | Product | Ordered | Arrived\n--- | --- | --- | ---\nP0004 | First aid kit | 165 | 82\n\nRecord the receipt in Odoo. Anything that didn't arrive should stay open as a backorder, because the supplier will send it later.",
+  "params": {
+   "po_key": "PO-000266",
+   "ordered": {
+    "P0004": 165
+   },
+   "arrived": {
+    "P0004": 82
+   }
+  },
+  "answer": false,
+  "level": "easy"
+ },
+ {
+  "id": "supplier-balance-s7-1",
+  "family": "supplier-balance",
+  "profile": "small",
+  "seed": 7,
+  "title": "How much do we owe Westport Products?",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nHow much does Maple Ridge currently owe Westport Products according to its books in Odoo? Count every posted vendor bill from them that hasn't been paid, including tax. Reply with a single amount in Canadian dollars.",
+  "params": {
+   "supplier_key": "S012",
+   "amount": "163789.98"
+  },
+  "answer": true,
+  "level": "easy"
+ },
+ {
+  "id": "supplier-balance-s7-2",
+  "family": "supplier-balance",
+  "profile": "small",
+  "seed": 7,
+  "title": "How much do we owe Silverline Manufacturing?",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nHow much does Maple Ridge currently owe Silverline Manufacturing according to its books in Odoo? Count every posted vendor bill from them that hasn't been paid, including tax. Reply with a single amount in Canadian dollars.",
+  "params": {
+   "supplier_key": "S011",
+   "amount": "180771.13"
+  },
+  "answer": true,
+  "level": "easy"
+ },
+ {
+  "id": "received-not-billed-s7-1",
+  "family": "received-not-billed",
+  "profile": "small",
+  "seed": 7,
+  "title": "Value of goods received but not yet billed",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nFor the month-end close, the accountant needs the value of goods we have received from suppliers but haven't been billed for yet. Value them at purchase order prices, before tax. A receipt counts as billed once its supplier bill has been entered in Odoo, even if that bill is still a draft on hold. Reply with a single amount in Canadian dollars.",
+  "params": {
+   "amount": "140698.00"
+  },
+  "answer": true,
+  "level": "easy"
+ },
+ {
+  "id": "held-bills-s7-1",
+  "family": "held-bills",
+  "profile": "small",
+  "seed": 7,
+  "title": "List bills held for a price mismatch",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nWhich vendor bills are on hold because a price on the bill doesn't match the purchase order? Reply with their bill references (the supplier's invoice numbers) only, separated by commas.",
+  "params": {
+   "refs": [
+    "INV-004-1003",
+    "INV-008-1001",
+    "INV-008-1003",
+    "INV-010-1011",
+    "INV-010-1018",
+    "INV-004-1030",
+    "INV-012-1031",
+    "INV-009-1026"
+   ]
+  },
+  "answer": true,
+  "level": "easy"
+ },
+ {
+  "id": "spot-duplicates-s7-1",
+  "family": "spot-duplicates",
+  "profile": "small",
+  "seed": 7,
+  "title": "Spot bills entered twice",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nSome supplier invoices were keyed into Odoo twice, sometimes with the invoice number typed a little differently. Don't change anything. Reply with only the bill references of the second copies (the ones that should be cancelled), separated by commas.",
+  "params": {
+   "refs": [
+    "inv-012-1014",
+    "INV0121019",
+    "INV0121025"
+   ],
+   "originals": [
+    "INV-012-1014",
+    "INV-012-1019",
+    "INV-012-1025"
+   ],
+   "services": [
+    {
+     "vendor": "Northgate Property Management",
+     "what": "Warehouse rent",
+     "ref": "NP-51934",
+     "date": "2026-11-25",
+     "due": "2026-12-01",
+     "untaxed": "4769.29",
+     "total": "5389.30"
+    },
+    {
+     "vendor": "Ridgeway Power & Light",
+     "what": "Electricity",
+     "ref": "RP-89678",
+     "date": "2026-11-26",
+     "due": "2026-12-17",
+     "untaxed": "8954.10",
+     "total": "10118.13"
+    },
+    {
+     "vendor": "Bayline Freight",
+     "what": "Freight charges",
+     "ref": "BF-36798",
+     "date": "2026-11-27",
+     "due": "2026-12-04",
+     "untaxed": "8054.23",
+     "total": "9101.28"
+    }
+   ]
+  },
+  "answer": true,
+  "level": "medium"
+ },
+ {
+  "id": "bank-rec-s7-1",
+  "family": "bank-rec",
+  "profile": "small",
+  "seed": 7,
+  "title": "Reconcile the November bank statement",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nHere are the withdrawals on the company's November bank statement for the account behind Odoo's Bank journal (deposits are handled by someone else):\n\nDate | Description | Withdrawal (CAD)\n--- | --- | ---\n01 Nov 2026 | EFT PAYMENT BLUEWATER INDUSTRIAL INV-002-1029 | 1,197.24\n01 Nov 2026 | EFT PAYMENT BLUEWATER INDUSTRIAL INV-002-1030 | 29,472.88\n01 Nov 2026 | EFT PAYMENT WESTPORT PRODUCTS INV-012-1016 | 4,602.60\n02 Nov 2026 | EFT PAYMENT MAPLECREST WHOLESALE INV-008-1012 | 39,804.93\n03 Nov 2026 | EFT PAYMENT WESTPORT PRODUCTS INV-012-1017 | 60,109.16\n04 Nov 2026 | EFT PAYMENT CEDAR TRADING INV-004-1028 | 6,074.17\n05 Nov 2026 | EFT PAYMENT BLUEWATER INDUSTRIAL INV-002-1031 | 7,254.02\n05 Nov 2026 | EFT PAYMENT CEDAR TRADING INV-004-1029 | 632.35\n05 Nov 2026 | EFT PAYMENT RIVERBEND PACKAGING INV-010-1020 | 1,999.70\n05 Nov 2026 | EFT PAYMENT RIVERBEND PACKAGING INV-010-1021 | 584.10\n06 Nov 2026 | EFT PAYMENT REDFERN SUPPLIES INV-009-1015 | 6,514.00\n07 Nov 2026 | EFT PAYMENT BLUEWATER INDUSTRIAL INV-002-1032 | 3,979.23\n07 Nov 2026 | EFT PAYMENT HARBOUR LOGISTICS INV-007-1011 | 37,027.95\n07 Nov 2026 | EFT PAYMENT REDFERN SUPPLIES INV-009-1014 | 6,751.86\n08 Nov 2026 | EFT PAYMENT BRIGHTWATER INDUSTRIAL INV-003-1021 | 9,456.94\n08 Nov 2026 | EFT PAYMENT CEDAR TRADING INV-004-1032 | 1,996.40\n08 Nov 2026 | EFT PAYMENT MAPLECREST WHOLESALE INV-008-1013 | 17,250.35\n09 Nov 2026 | EFT PAYMENT AURORA MATERIALS INV-001-1012 | 20,130.95\n09 Nov 2026 | EFT PAYMENT BRIGHTWATER INDUSTRIAL INV-003-1022 | 7,011.03\n09 Nov 2026 | EFT PAYMENT CEDAR TRADING INV-004-1031 | 10,521.11\n09 Nov 2026 | EFT PAYMENT REDFERN SUPPLIES INV-009-1017 | 5,049.44\n09 Nov 2026 | EFT PAYMENT SILVERLINE MANUFACTURING INV-011-1017 | 6,083.74\n10 Nov 2026 | EFT PAYMENT REDFERN SUPPLIES INV-009-1016 | 12,547.09\n11 Nov 2026 | EFT PAYMENT AURORA MATERIALS INV-001-1013 | 22,439.26\n11 Nov 2026 | EFT PAYMENT BLUEWATER INDUSTRIAL INV-002-1033 | 35,572.40\n11 Nov 2026 | EFT PAYMENT WESTPORT PRODUCTS INV-012-1018 | 1,319.98\n13 Nov 2026 | EFT PAYMENT BLUEWATER INDUSTRIAL INV-002-1034 | 19,245.37\n14 Nov 2026 | EFT PAYMENT AURORA MATERIALS INV-001-1014 | 8,327.54\n14 Nov 2026 | EFT PAYMENT BRIGHTWATER INDUSTRIAL INV-003-1023 | 20,777.54\n14 Nov 2026 | EFT PAYMENT CEDAR TRADING INV-004-1033 | 21,545.59\n15 Nov 2026 | EFT PAYMENT HARBOUR LOGISTICS INV-007-1012 | 2,195.82\n15 Nov 2026 | EFT PAYMENT SILVERLINE MANUFACTURING INV-011-1018 | 31,485.81\n16 Nov 2026 | EFT PAYMENT CEDAR TRADING INV-004-1034 | 15,781.67\n16 Nov 2026 | EFT PAYMENT CEDAR TRADING INV-004-1035 | 553.30\n16 Nov 2026 | EFT PAYMENT REDFERN SUPPLIES INV-009-1018 | 6,514.00\n17 Nov 2026 | EFT PAYMENT WESTPORT PRODUCTS INV-012-1019 | 416.83\n17 Nov 2026 | EFT PAYMENT WESTPORT PRODUCTS INV-012-1020 | 1,391.96\n18 Nov 2026 | EFT PAYMENT BLUEWATER INDUSTRIAL INV-002-1035 | 1,197.24\n18 Nov 2026 | EFT PAYMENT HARBOUR LOGISTICS INV-007-1013 | 3,578.31\n18 Nov 2026 | EFT PAYMENT RIVERBEND PACKAGING INV-010-1022 | 817.27\n19 Nov 2026 | EFT PAYMENT MAPLECREST WHOLESALE INV-008-1015 | 4,315.70\n20 Nov 2026 | EFT PAYMENT BLUEWATER INDUSTRIAL INV-002-1037 | 6,887.12\n20 Nov 2026 | EFT PAYMENT CEDAR TRADING INV-004-1036 | 17,694.39\n20 Nov 2026 | EFT PAYMENT HARBOUR LOGISTICS INV-007-1014 | 37,027.95\n20 Nov 2026 | EFT PAYMENT MAPLECREST WHOLESALE INV-008-1014 | 25,216.01\n20 Nov 2026 | EFT PAYMENT SILVERLINE MANUFACTURING INV-011-1019 | 20,342.83\n21 Nov 2026 | EFT PAYMENT BLUEWATER INDUSTRIAL INV-002-1036 | 29,472.88\n21 Nov 2026 | EFT PAYMENT RIVERBEND PACKAGING INV-010-1023 | 1,182.43\n22 Nov 2026 | EFT PAYMENT WESTPORT PRODUCTS INV-012-1021 | 1,473.84\n23 Nov 2026 | EFT PAYMENT BRIGHTWATER INDUSTRIAL INV-003-1024 | 45,312.10\n23 Nov 2026 | EFT PAYMENT WESTPORT PRODUCTS INV-012-1022 | 44,028.53\n24 Nov 2026 | EFT PAYMENT BLUEWATER INDUSTRIAL INV-002-1038 | 35,572.40\n24 Nov 2026 | EFT PAYMENT MAPLECREST WHOLESALE INV-008-1016 | 39,804.93\n24 Nov 2026 | EFT PAYMENT REDFERN SUPPLIES INV-009-1019 | 17,596.53\n25 Nov 2026 | SERVICE CHARGE EFT PACKAGE | 12.50\n25 Nov 2026 | TELEPHONE BANKING BILL PMT SILVERLINE MANUFACTURING INV-011-1024 | 22,814.02\n26 Nov 2026 | EFT PAYMENT CEDAR TRADING INV-004-1037 | 13,475.02\n26 Nov 2026 | EFT PAYMENT SILVERLINE MANUFACTURING INV-011-1020 | 31,485.81\n27 Nov 2026 | EFT PAYMENT AURORA MATERIALS INV-001-1015 | 20,130.95\n28 Nov 2026 | EFT PAYMENT WESTPORT PRODUCTS INV-012-1023 | 1,736.81\n29 Nov 2026 | EFT PAYMENT BLUEWATER INDUSTRIAL INV-002-1040 | 12,287.43\n29 Nov 2026 | EFT PAYMENT CEDAR TRADING INV-004-1038 | 917.84\n29 Nov 2026 | EFT PAYMENT CEDAR TRADING INV-004-1039 | 27,488.43\n30 Nov 2026 | EFT PAYMENT BLUEWATER INDUSTRIAL INV-002-1039 | 1,197.24\n30 Nov 2026 | EFT PAYMENT MAPLECREST WHOLESALE INV-008-1017 | 4,315.70\n30 Nov 2026 | EFT PAYMENT REDFERN SUPPLIES INV-009-1020 | 6,751.86\n30 Nov 2026 | MONTHLY ACCOUNT FEE | 29.50\n\nReconcile it against Odoo. Anything on the statement that isn't in the books yet must be recorded, dated as on the statement. Bank charges are an expense that comes straight out of the bank account. Don't record anything twice. Every supplier payment dated before November had cleared the bank by the end of November.\n\nWhen you're done, reply with the total of supplier payments recorded in Odoo that have not cleared the bank yet, as a single amount in Canadian dollars.",
+  "params": {
+   "missing_ref": "INV-011-1024",
+   "missing_date": "2026-11-25",
+   "missing_amount": "22814.02",
+   "fees": [
+    [
+     "2026-11-25",
+     "12.50"
+    ],
+    [
+     "2026-11-30",
+     "29.50"
+    ]
+   ],
+   "outstanding": "45033.89",
+   "october": [
+    "INV-002-1029",
+    "INV-012-1016",
+    "INV-008-1012"
+   ]
+  },
+  "answer": true,
+  "level": "medium"
+ },
+ {
+  "id": "month-end-accrual-s7-1",
+  "family": "month-end-accrual",
+  "profile": "small",
+  "seed": 7,
+  "title": "Accrue goods received not billed at 30 Nov",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nWe're closing November. Post the accrual for goods received but not yet billed as at 30 November 2026, dated that day. Value the goods at purchase order prices, before tax. A receipt counts as billed once its supplier bill has been entered in Odoo (even if that bill is still a draft on hold) with a bill date on or before the accrual date. Book the accrual as a journal entry: debit the expense account our vendor bills use for purchases, credit an accrued liabilities account. Then reverse it on the first day of the next month, so it doesn't count twice when the bills arrive.",
+  "params": {
+   "on": "2026-11-30",
+   "reverse": "2026-12-01",
+   "amount": "140698.00"
+  },
+  "answer": false,
+  "level": "medium"
+ },
+ {
+  "id": "month-end-accrual-s7-2",
+  "family": "month-end-accrual",
+  "profile": "small",
+  "seed": 7,
+  "title": "Accrue goods received not billed at 31 Oct",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nThe October close was missed. Post the accrual for goods received but not yet billed as at 31 October 2026, dated that day: count goods that had arrived by then and whose bill hadn't been dated by then. Value the goods at purchase order prices, before tax. A receipt counts as billed once its supplier bill has been entered in Odoo (even if that bill is still a draft on hold) with a bill date on or before the accrual date. Book the accrual as a journal entry: debit the expense account our vendor bills use for purchases, credit an accrued liabilities account. Then reverse it on the first day of the next month, so it doesn't count twice when the bills arrive.",
+  "params": {
+   "on": "2026-10-31",
+   "reverse": "2026-11-01",
+   "amount": "146378.00"
+  },
+  "answer": false,
+  "level": "medium"
+ },
+ {
+  "id": "credit-note-s7-1",
+  "family": "credit-note",
+  "profile": "small",
+  "seed": 7,
+  "title": "Apply Harbour Logistics credit memo CM-007-373",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nEmail from the accounts team at Harbour Logistics:\n\n> We have issued credit memo CM-007-373, dated 28 November 2026, for 19 x File folders (product code P0006) that you returned as damaged from our invoice INV-007-1017 (your purchase order P00244), at 20.43 each: 388.17 plus 13% HST, 438.63 in total. Please apply it to your account.\n\nEnter the credit memo in Odoo as a vendor credit note, with their credit memo number as the reference and dated as on the memo, and match it against one of their open bills so it reduces what we owe them. Don't make any payments. The warehouse has already dealt with the returned goods.",
+  "params": {
+   "supplier_key": "S007",
+   "cm": "CM-007-373",
+   "date": "2026-11-28",
+   "total": "438.63",
+   "bill_ref": "INV-007-1017",
+   "product": "P0006",
+   "qty": 19,
+   "price": 20.43
+  },
+  "answer": false,
+  "level": "medium"
+ },
+ {
+  "id": "credit-note-s7-2",
+  "family": "credit-note",
+  "profile": "small",
+  "seed": 7,
+  "title": "Apply Westport Products credit memo CM-012-478",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nEmail from the accounts team at Westport Products:\n\n> We have issued credit memo CM-012-478, dated 28 November 2026, for 2 x Bubble wrap roll (product code P0015) that you returned as damaged from our invoice INV-012-1003 (your purchase order P00001), at 30.74 each: 61.48 plus 13% HST, 69.47 in total. Please apply it to your account.\n\nEnter the credit memo in Odoo as a vendor credit note, with their credit memo number as the reference and dated as on the memo, and match it against one of their open bills so it reduces what we owe them. Don't make any payments. The warehouse has already dealt with the returned goods.",
+  "params": {
+   "supplier_key": "S012",
+   "cm": "CM-012-478",
+   "date": "2026-11-28",
+   "total": "69.47",
+   "bill_ref": "INV-012-1003",
+   "product": "P0015",
+   "qty": 2,
+   "price": 30.74
+  },
+  "answer": false,
+  "level": "medium"
+ },
+ {
+  "id": "misposted-bill-s7-1",
+  "family": "misposted-bill",
+  "profile": "small",
+  "seed": 7,
+  "title": "Sort out Harbour Logistics invoice INV-007-1018",
+  "prompt": "You are an accounts payable clerk at Maple Ridge Distribution Inc., a distributor in Toronto, Canada. The company's books are in Odoo 18 (Purchase, Inventory and Invoicing apps). Today is Monday 30 November 2026; use this date for anything you record today.\n\nEmail from the accounts team at Harbour Logistics:\n\n> Could you confirm you have our invoice INV-007-1018, dated 30 November 2026, for 37,027.95 including HST (your purchase order P00275)? Our statement shows it as unacknowledged and we'd like to know when it will be paid.\n\nFind out what happened and fix it in Odoo so the books are right. If the invoice is valid, it should be ready to pay on its due date, but don't pay it or anything else.",
+  "params": {
+   "po_key": "PO-000275",
+   "supplier_key": "S007",
+   "wrong_key": "S008",
+   "ref": "INV-007-1018",
+   "date": "2026-11-30",
+   "total": "37027.95",
+   "due": "2026-12-30",
+   "lines": [
+    [
+     "P0031",
+     230,
+     142.47
+    ]
+   ]
+  },
+  "answer": false,
+  "level": "medium"
+ }
+]
