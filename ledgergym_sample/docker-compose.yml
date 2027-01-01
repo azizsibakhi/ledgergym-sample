@@ -1,4 +1,4 @@
-# Runs the ERP the Ledgergym sample tasks live in.
+# Runs the ERP the LedgerGym sample tasks live in.
 #   docker compose up -d      start Postgres + Odoo
 #   http://localhost:8069     Odoo web UI (login: admin / admin)
 # Images are pinned to exact versions so every run is identical.

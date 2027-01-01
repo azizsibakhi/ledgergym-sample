@@ -15,12 +15,12 @@ from . import db
 MAX_RESULT_CHARS = 20_000
 
 
-class LedgergymState(vf.State):
+class LedgerGymState(vf.State):
     db: str = ""
     answer: str | None = None
 
 
-class LedgergymToolset(vf.Toolset[vf.ToolsetConfig, LedgergymState]):
+class LedgerGymToolset(vf.Toolset[vf.ToolsetConfig, LedgerGymState]):
     TOOL_PREFIX = "ledgergym"
 
     @vf.tool
@@ -56,4 +56,4 @@ class LedgergymToolset(vf.Toolset[vf.ToolsetConfig, LedgergymState]):
 
 
 if __name__ == "__main__":
-    LedgergymToolset.run()
+    LedgerGymToolset.run()

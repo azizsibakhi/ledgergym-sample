@@ -1,4 +1,4 @@
-"""Command line for the Ledgergym sample.
+"""Command line for the LedgerGym sample.
 
     python -m ledgergym_sample.cli setup                  start Odoo, load the company (~3 min)
     python -m ledgergym_sample.cli list                   the 20 tasks

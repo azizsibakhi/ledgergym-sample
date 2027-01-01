@@ -1,4 +1,4 @@
-# Ledgergym sample: 20 accounts payable tasks for AI agents
+# LedgerGym sample: 20 accounts payable tasks for AI agents
 
 Each task drops an agent into the books of a fictional Ontario distributor,
 running in a real ERP ([Odoo 18 Community](https://www.odoo.com/documentation/18.0/)),
@@ -7,7 +7,7 @@ enter an invoice, reconcile the bank statement. When the agent stops, a grader
 reads the accounting records and scores what it finds there. No AI model
 judges the work.
 
-This is a public sample of [Ledgergym](https://ledgergym.com). All data is
+This is a public sample of [LedgerGym](https://ledgergym.com). All data is
 invented; any resemblance to a real company is accidental.
 
 ## The tasks

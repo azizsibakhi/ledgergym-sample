@@ -11,7 +11,7 @@ from dataclasses import asdict
 import verifiers.v1 as vf
 
 from . import db
-from .server import LedgergymState, LedgergymToolset
+from .server import LedgerGymState, LedgerGymToolset
 from .tasks import all_tasks, family_of, get_task, grade, prepare, world
 
 SYSTEM = """You are working inside a company's Odoo 18 database through its XML-RPC API, \
@@ -28,18 +28,18 @@ asks a question, give the final answer with the submit_answer tool before you st
 _copying = asyncio.Lock()  # Postgres copies a template for one caller at a time
 
 
-class LedgergymTaskConfig(vf.TaskConfig):
+class LedgerGymTaskConfig(vf.TaskConfig):
     tools: vf.ToolsetConfig = vf.ToolsetConfig()
 
 
-class LedgergymData(vf.TaskData):
+class LedgerGymData(vf.TaskData):
     family: str
 
 
-class LedgergymTask(vf.Task[LedgergymData, LedgergymState, LedgergymTaskConfig]):
+class LedgerGymTask(vf.Task[LedgerGymData, LedgerGymState, LedgerGymTaskConfig]):
     @classmethod
-    def toolsets(cls, config: LedgergymTaskConfig) -> list[vf.Toolset]:
-        return [LedgergymToolset(config.tools)]
+    def toolsets(cls, config: LedgerGymTaskConfig) -> list[vf.Toolset]:
+        return [LedgerGymToolset(config.tools)]
 
     async def setup(self, trace: vf.Trace, runtime: vf.Runtime) -> None:
         if not await asyncio.to_thread(db.is_ready):
@@ -89,13 +89,13 @@ class LedgergymTask(vf.Task[LedgergymData, LedgergymState, LedgergymTaskConfig])
         return reward is not None and reward.score == 1.0
 
 
-class LedgergymConfig(vf.TasksetConfig):
-    task: LedgergymTaskConfig = LedgergymTaskConfig()
+class LedgerGymConfig(vf.TasksetConfig):
+    task: LedgerGymTaskConfig = LedgerGymTaskConfig()
 
 
-class LedgergymTaskset(vf.Taskset[LedgergymTask, LedgergymConfig]):
-    def load(self) -> list[LedgergymTask]:
-        return [LedgergymTask(LedgergymData(id=t.id, name=t.id, description=t.title,
+class LedgerGymTaskset(vf.Taskset[LedgerGymTask, LedgerGymConfig]):
+    def load(self) -> list[LedgerGymTask]:
+        return [LedgerGymTask(LedgerGymData(id=t.id, name=t.id, description=t.title,
                                             family=t.family, prompt=t.prompt,
                                             system_prompt=SYSTEM,
                                             timeout=vf.TaskTimeout(setup=300, agent=1800,

@@ -1,6 +1,6 @@
 [project]
 name = "ledgergym-sample"
-version = "0.1.0"
+version = "0.1.1"
 description = "20 accounts payable tasks in a real ERP (Odoo 18), graded by checking the books"
 readme = "README.md"
 license = "Apache-2.0"
